@@ -4,3 +4,6 @@ source            = "builtin"     # builtin | wallpaper | community | custom
 builtin           = "Tokyo-Night"    # bundled palette name
 # community_palette = "TokyoNight"   # community palette name when source = "community"
 
+[plugin_settings."noctalia/timer"]
+alarm = true
+
