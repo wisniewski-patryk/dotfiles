@@ -1,0 +1,23 @@
+git-bare-clone() {
+    local url="$1"
+    local dir="${2:-$(basename "$url" .git)}"
+
+    mkdir -p "$dir" || return 1
+
+    (
+        cd "$dir" || exit 1
+
+        git clone --bare "$url" .bare || exit 1
+        echo "gitdir: ./.bare" > .git
+
+        git config remote.origin.fetch \
+            '+refs/heads/*:refs/remotes/origin/*'
+
+        git fetch origin || exit 1
+
+        local branch
+        branch=$(git symbolic-ref --short HEAD)
+
+        git worktree add "$branch" "$branch"
+    )
+}
