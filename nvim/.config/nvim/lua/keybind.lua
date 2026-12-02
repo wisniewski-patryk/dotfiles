@@ -15,3 +15,18 @@ vim.keymap.set('n', '<leader><tab>',     ':bnext<CR>',       With_desc("Next buf
 vim.keymap.set('n', '<leader><S-tab>',   ':bprevious<CR>',   With_desc("Previous buffer", opts))
 vim.keymap.set('n', '<leader>s',         ':let @/ = ""<CR>', With_desc("Clear search", opts))
 
+vim.keymap.set('n', '<leader>tt',        ':tabnew<CR>',         With_desc("Tab: new", opts))
+vim.keymap.set('n', '<leader>tn',        ':tabNext<CR>',         With_desc("Tab: next", opts))
+vim.keymap.set('n', '<leader>tc',        ':tabclose<CR>',        With_desc("Tab: close", opts))
+
+local resize = {
+  ['<A-H>'] = '<cmd>vertical resize -8<CR>',
+  ['<A-L>'] = '<cmd>vertical resize +8<CR>',
+  ['<A-K>'] = '<cmd>resize +5<CR>',
+  ['<A-J>'] = '<cmd>resize -5<CR>',
+  ['<A-=>'] = '<C-w>=',
+}
+
+for lhs, rhs in pairs(resize) do
+  vim.keymap.set({ 'n', 't' }, lhs, rhs, { desc = 'Zmiana rozmiaru okna' })
+end
