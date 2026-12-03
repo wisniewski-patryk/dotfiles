@@ -11,7 +11,7 @@ layer              = "top"       # top | overlay; overlay appears above fullscre
 
 thickness          = 32          # bar cross-axis size in pixels (height for horizontal, width for vertical)
 background_opacity = 1.0         # 0.0 (transparent) to 1.0 (opaque)
-border             = "outline"   # color role or #RRGGBB for the bar outline
+border             = "outline_variant"   # color role or #RRGGBB for the bar outline
 border_width       = 1.0         # inside outline width in pixels; 0 disables it
 shadow             = false        # cast the global [shell.shadow]
 contact_shadow     = false       # dark gradient between an attached panel and the bar (depth at the seam)
@@ -24,20 +24,24 @@ padding            = 24          # main-axis padding from bar edges to start/end
 widget_spacing     = 24           # gap between widgets within a section
 hover_highlight    = true        # softly tint the widget under the mouse pointer with its foreground color
 scale              = 1.15         # content scale multiplier for icons and text
-font_weight        = "regular"   # "regular" | "bold" - primary label weight for bar widgets
+font_weight        = 400         # numeric weight (400 = regular, 700 = bold) for bar widget labels
 font_family        = "monospace"          # typeface for this bar's widgets; empty inherits the global font
 
 # Default capsule style for all widgets on this bar (see Widget Capsule section)
 capsule            = false
-capsule_fill       = "surface_variant" # Capsule background color role; fixed hex colors are also supported.
+capsule_fill       = "surface_container" # Capsule background color role; fixed hex colors are also supported.
 capsule_thickness  = 0.9          # capsule size across the bar as a fraction of bar thickness (1.0 fills the bar)
 capsule_radius     = 8.0            # omit for automatic pill radius
 capsule_opacity    = 1.0
 # capsule_border   = "outline"   # omit this key for no border by default
 
 start  = ["launcher", "wallpaper", "workspaces"]
-center = ["control-center", "clock", "privacy", "lock_keys"]
+center = ["control-center", "timer", "clock", "privacy", "lock_keys"]
 end    = ["tray", "notifications", "clipboard", "network", "bluetooth", "volume", "brightness", "battery",  "session"]
+
+[widget.timer]
+type = "noctalia/timer:bar"
+show_idle_on_horizontal = false
 
 [widget.control-center]
 glyph = "home"
@@ -65,7 +69,7 @@ active_pill_size = 2.5
 inactive_pill_size = 1.0
 focused_color = "secondary"
 occupied_color = "primary"
-empty_color = "surface_variant"
+empty_color = "surface_container"
 focused_output_only = false  # true = only the focused monitor highlights its active workspace
 
 [widget.volume]
