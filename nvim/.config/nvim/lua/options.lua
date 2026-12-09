@@ -6,6 +6,7 @@ print("Loading vim options")
 -- optionally enable 24-bit colour
 vim.opt.termguicolors = true
 
+vim.opt.autoread = true
 vim.opt.number = true
 vim.opt.relativenumber = false
 vim.opt.wrap = true
@@ -53,3 +54,5 @@ vim.api.nvim_create_autocmd("FileType", {
 })
 vim.opt.foldmethod = 'expr'
 vim.opt.foldexpr = 'v:lua.vim.treesitter.foldexpr()'
+
+vim.api.nvim_create_autocmd({ "FocusGained", "BufEnter", "CursorHold" }, { command = "checktime" })
