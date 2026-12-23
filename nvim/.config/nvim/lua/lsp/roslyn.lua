@@ -1,8 +1,4 @@
-local shared = require("lsp.shared")
-
 vim.lsp.config.roslyn_ls = {
-    on_attach = shared.on_attach,
-    capabilities = shared.capabilities,
     cmd = { "roslyn-language-server", "--stdio" },
     filetypes = {
         "razor",

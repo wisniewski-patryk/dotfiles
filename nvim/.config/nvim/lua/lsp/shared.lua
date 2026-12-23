@@ -1,6 +1,15 @@
 local M = {}
 
-M.on_attach = function(_, bufnr)
+M.on_attach = function(client, bufnr)
+    -- Native completion (replaces nvim-cmp)
+    if client:supports_method("textDocument/completion") then
+        vim.lsp.completion.enable(true, client.id, bufnr, { autotrigger = true })
+        -- Let 'autocomplete' query LSP (omnifunc) alongside buffer words
+        if not vim.bo[bufnr].complete:find("^o") then
+            vim.bo[bufnr].complete = "o," .. vim.bo[bufnr].complete
+        end
+    end
+
     local opts = { buffer = bufnr, remap = false }
     vim.keymap.set("n", "gd", function() vim.lsp.buf.definition() end, With_desc("LSP: Go to definition", opts))
     vim.keymap.set("n", "gK", function() vim.lsp.buf.hover() end, With_desc("LSP: Hover documentations", opts))
@@ -18,12 +27,7 @@ M.on_attach = function(_, bufnr)
     vim.keymap.set("i", "<C-h>", function() vim.lsp.buf.signature_help() end, With_desc("LSP: Signature help", opts))
 end
 
--- 2. Define Capabilities (Autocomplete support)
-local status_cmp, cmp_lsp = pcall(require, "cmp_nvim_lsp")
-if status_cmp then
-    M.capabilities = cmp_lsp.default_capabilities()
-else
-    M.capabilities = vim.lsp.protocol.make_client_capabilities()
-end
+-- Capabilities (native completion is advertised by default)
+M.capabilities = vim.lsp.protocol.make_client_capabilities()
 
 return M
