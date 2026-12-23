@@ -19,6 +19,14 @@ vim.keymap.set('n', '<leader>tt',        ':tabnew<CR>',         With_desc("Tab: 
 vim.keymap.set('n', '<leader>tn',        ':tabNext<CR>',         With_desc("Tab: next", opts))
 vim.keymap.set('n', '<leader>tc',        ':tabclose<CR>',        With_desc("Tab: close", opts))
 
+-- Native completion menu navigation (<CR> to accept lives in plugins/autopairs.lua)
+vim.keymap.set('i', '<Tab>', function()
+    return vim.fn.pumvisible() == 1 and '<C-n>' or '<Tab>'
+end, With_desc("Completion: next item", { expr = true }))
+vim.keymap.set('i', '<S-Tab>', function()
+    return vim.fn.pumvisible() == 1 and '<C-p>' or '<S-Tab>'
+end, With_desc("Completion: previous item", { expr = true }))
+
 local resize = {
   ['<A-H>'] = '<cmd>vertical resize -8<CR>',
   ['<A-L>'] = '<cmd>vertical resize +8<CR>',

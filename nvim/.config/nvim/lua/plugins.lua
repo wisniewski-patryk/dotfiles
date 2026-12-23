@@ -8,7 +8,7 @@ require("plugins.whichkey")
 require("plugins.lualine")
 -- code tools
 require("plugins.treesitter")
-require("plugins.cmp")
+-- require("plugins.cmp") - temporary to check how looks native completion
 require("plugins.mason")
 
 require("plugins.tree-explorer")
@@ -18,5 +18,4 @@ require("plugins.fzf")
 
 require("plugins.telescope")
 require("plugins.dap")
-require("plugins.copilot")
 require("plugins.diffview")

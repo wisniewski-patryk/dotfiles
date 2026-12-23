@@ -8,7 +8,7 @@ vim.opt.termguicolors = true
 
 vim.opt.autoread = true
 vim.opt.number = true
-vim.opt.relativenumber = false
+vim.opt.relativenumber = true
 vim.opt.wrap = true
 vim.opt.tabstop = 4
 vim.opt.swapfile = false
@@ -23,8 +23,9 @@ vim.opt.listchars = {
     trail = '·',
     nbsp = '␣'
 }
-
 vim.opt.autocomplete = true
+-- noselect: LSP autotrigger must not insert the first item; popup: docs next to menu
+vim.opt.completeopt = { "menuone", "noselect", "popup" }
 
 vim.opt.showtabline = 1
 
@@ -34,6 +35,8 @@ vim.opt.numberwidth = 5
 vim.g.editorconfig = true
 
 vim.opt.cmdheight = 1
+
+vim.opt.laststatus = 3
 
 -- smart folding
 vim.opt.foldenable = true
@@ -55,4 +58,3 @@ vim.api.nvim_create_autocmd("FileType", {
 vim.opt.foldmethod = 'expr'
 vim.opt.foldexpr = 'v:lua.vim.treesitter.foldexpr()'
 
-vim.api.nvim_create_autocmd({ "FocusGained", "BufEnter", "CursorHold" }, { command = "checktime" })
